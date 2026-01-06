@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lock-In | Sovereignty System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔒 LOCK-IN</h1>
+                <p class="tagline">The Sovereignty System</p>
+            </div>
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu" id="navMenu">
+            <ul>
+                <li><a href="#" data-view="dashboard">📊 Dashboard</a></li>
+                <li><a href="#" data-view="plan">📋 Plan</a></li>
+                <li><a href="#" data-view="execute">⚡ Execute</a></li>
+                <li><a href="#" data-view="prove">✅ Prove</a></li>
+                <li><a href="#" data-view="reflect">🧠 Reflect</a></li>
+                <li><a href="#" data-view="stats">📈 Stats</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active">
+                <div class="card">
+                    <h2>Today's Status</h2>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <span class="status-label">Plan</span>
+                            <span class="status-icon" id="planStatus">⭕</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Execute</span>
+                            <span class="status-icon" id="executeStatus">⭕</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Prove</span>
+                            <span class="status-icon" id="proveStatus">⭕</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Reflect</span>
+                            <span class="status-icon" id="reflectStatus">⭕</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <button class="btn btn-primary" onclick="switchView('plan')">Start Planning</button>
+                    <button class="btn btn-secondary" onclick="switchView('execute')">Start Work</button>
+                    <button class="btn btn-secondary" onclick="switchView('prove')">Submit Proof</button>
+                </div>
+
+                <div class="card">
+                    <h3>Discipline Score</h3>
+                    <div class="discipline-display">
+                        <span id="disciplineScore">0</span>
+                        <span>/10</span>
+                    </div>
+                    <p class="small-text">Based on today's completions</p>
+                </div>
+            </section>
+
+            <!-- Plan View -->
+            <section id="plan" class="view">
+                <div class="card">
+                    <h2>📋 Daily Planning (Before 10 AM)</h2>
+                    
+                    <div class="form-group">
+                        <label>Target 1 (Most Important)</label>
+                        <input type="text" id="target1" placeholder="Clear, Simple, High-value, Finishable, Measurable" class="input-field">
+                        <small>Criteria: CSHFM</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Target 2</label>
+                        <input type="text" id="target2" placeholder="Your second target" class="input-field">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Target 3</label>
+                        <input type="text" id="target3" placeholder="Your third target" class="input-field">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Focus Block Duration (minutes)</label>
+                        <select id="focusDuration" class="input-field">
+                            <option value="25">25 min (Pomodoro)</option>
+                            <option value="45">45 min (Deep Work)</option>
+                            <option value="90">90 min (Flow State)</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="savePlan()">Save Plan</button>
+                    <button class="btn btn-secondary" onclick="startTimer()">Start Timer</button>
+                </div>
+
+                <div class="card" id="planDisplay"></div>
+            </section>
+
+            <!-- Execute View -->
+            <section id="execute" class="view">
+                <div class="card">
+                    <h2>⚡ Deep Work Timer</h2>
+                    
+                    <div class="timer-display">
+                        <h3 id="timerText">00:00</h3>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="btn btn-primary" id="startBtn" onclick="startTimer()">Start</button>
+                        <button class="btn btn-secondary" id="pauseBtn" onclick="pauseTimer()" style="display:none;">Pause</button>
+                        <button class="btn btn-danger" id="stopBtn" onclick="stopTimer()" style="display:none;">Stop</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Focus</label>
+                        <textarea id="focusNotes" class="input-field" placeholder="What are you working on right now?" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="saveNotes()">Save Notes</button>
+                </div>
+
+                <div class="card">
+                    <h3>Digital Discipline Checklist</h3>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox"> Phone on silent</label>
+                        <label><input type="checkbox"> Only work tab open</label>
+                        <label><input type="checkbox"> Notifications disabled</label>
+                        <label><input type="checkbox"> Water bottle nearby</label>
+                        <label><input type="checkbox"> No social media</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prove View -->
+            <section id="prove" class="view">
+                <div class="card">
+                    <h2>✅ Submit Proof (Before Midnight)</h2>
+                    
+                    <div class="form-group">
+                        <label>Target 1 Status</label>
+                        <select id="target1Status" class="input-field">
+                            <option value="">Choose status</option>
+                            <option value="completed">✅ Completed</option>
+                            <option value="partial">⏳ Partial</option>
+                            <option value="pending">⭕ Not Started</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Proof of Work (Screenshot, Notes, etc.)</label>
+                        <textarea id="proofNotes" class="input-field" placeholder="Describe what you completed..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Link or Evidence</label>
+                        <input type="url" id="proofLink" placeholder="Paste link or file name" class="input-field">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="submitProof()">Submit Proof</button>
+                </div>
+
+                <div class="card" id="proofFeed">
+                    <h3>Recent Proofs (Community Feed)</h3>
+                    <p class="small-text">React to at least 2 others to unlock your full score</p>
+                    <div id="proofList"></div>
+                </div>
+            </section>
+
+            <!-- Reflect View -->
+            <section id="reflect" class="view">
+                <div class="card">
+                    <h2>🧠 Daily Reflection</h2>
+                    
+                    <div class="form-group">
+                        <label>Discipline Score (1-10)</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" id="disciplineSlider" class="slider" oninput="updateDisciplineDisplay()">
+                            <span id="disciplineValue">5</span> / 10
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What went well today?</label>
+                        <textarea id="winNotes" class="input-field" placeholder="Your wins..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What could improve tomorrow?</label>
+                        <textarea id="failureNotes" class="input-field" placeholder="Areas to improve..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Identity Shift (Who are you becoming?)</label>
+                        <textarea id="identityNotes" class="input-field" placeholder="How are you evolving?" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="saveReflection()">Save Reflection</button>
+                </div>
+            </section>
+
+            <!-- Stats View -->
+            <section id="stats" class="view">
+                <div class="card">
+                    <h2>📈 Your Statistics</h2>
+                    
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <h4>Days Completed</h4>
+                            <p class="stat-number" id="daysCompleted">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Average Score</h4>
+                            <p class="stat-number" id="avgScore">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Best Streak</h4>
+                            <p class="stat-number" id="bestStreak">0</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>Total Hours</h4>
+                            <p class="stat-number" id="totalHours">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Weekly Summary</h3>
+                    <div id="weeklySummary"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Data Management</h3>
+                    <button class="btn btn-secondary" onclick="exportData()">📥 Export Data</button>
+                    <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Lock-In © 2026 | The Sovereignty System</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="storage.js"></script>
+    <script src="timer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

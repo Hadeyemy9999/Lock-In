@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+npm-debug.log
+yarn.lock
+package-lock.json
+
+# Build output
+dist/
+build/
+.next/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+.AppleDouble
+.LSOverride
+*.pem
+*.key
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+coverage/
+.nyc_output/
+
+# Logs
+logs/
+*.log
+*.logs
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+.cache/
+
+# App-specific
+lock-in-export*.json
+.lock-in-cache/
+
+# Keep app folder
+!/app/
